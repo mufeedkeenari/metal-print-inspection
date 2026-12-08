@@ -1,0 +1,3 @@
+part,candidate_id,disposition,reason
+3,P3-0001,exclude,Paired dark and bright streaks in the YZ reconstruction plane. See ct_ring_review_part3.png.
+3,P3-0002,exclude,Paired dark and bright streaks in the same few X columns as P3-0001. See ct_ring_review_part3.png.

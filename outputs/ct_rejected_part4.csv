@@ -1,0 +1,2 @@
+part,candidate_id,z_index,row_index,col_index,local_x_mm,local_y_mm,local_z_mm,volume_voxels,diameter_um,peak_void_contrast,core60_voxels,span_z,span_y,span_x,enclosure,enclosure_detail
+4,R4-0001,325.5590909090909,192.49545454545455,174.5681818181818,1.9705876305747563,2.8285656666118855,4.056421905988347,220,89.5040302465372,0.7793872356414795,91,14,11,11,reject,open_at_window/open_at_window/open_at_window

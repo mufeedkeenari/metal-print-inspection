@@ -1,5 +1,5 @@
 *.py text eol=lf
 *.md text eol=lf
 *.html text eol=lf
-results/** -text
-outputs/** -text
+results/** -text whitespace=cr-at-eol
+outputs/** -text whitespace=cr-at-eol

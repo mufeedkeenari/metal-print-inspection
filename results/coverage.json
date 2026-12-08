@@ -1,0 +1,10 @@
+{
+  "part": 4,
+  "ranking_sha256": "3f0a4e0dbb44c99c1e089607eec792cd19253200a26d912f5ded7528cc26cd23",
+  "reference_sha256": "c8f728a4369e045a882fce4a64946b33a6692db1f5db312355421b7eadd43c29",
+  "reference_total": 0,
+  "eligible_candidates": 0,
+  "excluded_candidates": 0,
+  "eligible_regions": 10464,
+  "regions_with_candidates": 0
+}

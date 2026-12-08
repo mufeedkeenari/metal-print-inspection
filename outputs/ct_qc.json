@@ -1,0 +1,238 @@
+{
+  "1": {
+    "parameters_col0_row0_slice0_sx_sy_sz": [
+      13.241493968583704,
+      425.7211556353236,
+      -7.544571742161451,
+      82.59254106902088,
+      81.9911538463592,
+      83.32674784035656
+    ],
+    "units": "index intercepts and voxels per local millimeter, y axis decreases with row",
+    "fit_layers": [
+      47,
+      75,
+      111,
+      155,
+      193,
+      225
+    ],
+    "independent_check_layers": [
+      63,
+      98,
+      137,
+      179,
+      214
+    ],
+    "validation_count": 5297,
+    "validation_pearson_r": 0.9962222375891387,
+    "validation_rmse_full_scale": 0.002460115616340183,
+    "reflected_y_rmse": 0.056485520428593464,
+    "raw_DN_to_registered_intensity_gain": 1.5483251693803244e-05,
+    "raw_DN_to_registered_intensity_offset": -0.00799461573741811,
+    "held_interior_spine_texture_r": 0.8642411308072805,
+    "interpretation": "Diagnostic only. All physical coordinates use independent external flat-face datums.",
+    "candidate_center_transform": "Non-target flat faces and fixed physical voxel pitch.",
+    "candidate_center_col0_row0_slice0_sx_sy_sz": [
+      9.544485072932673,
+      429.2731457810272,
+      -9.614861170087124,
+      83.68200836820083,
+      83.68200836820083,
+      83.68200836820083
+    ],
+    "estimated_air_DN": 26379.814453125,
+    "estimated_matrix_DN": 35592.66015625,
+    "interior_domain_coarse_voxels": 1121111,
+    "voxels_over_45_percent_local_contrast": 303,
+    "connected_components": 14,
+    "size_and_core_eligible": 1,
+    "passed_3d_span": 1,
+    "passed_enclosure_at_40_50_60_percent": 0,
+    "rejected_enclosure": 1,
+    "count_by_min_core_threshold": {
+      "8": 0,
+      "16": 0,
+      "27": 0
+    },
+    "first_tiff_suffix_at_z_index_zero": 1,
+    "sha256_source": "1c113b390b92f778ae3aa6d60b57fef47ebb655ead23f980c8ac2f8ceeeb36a9"
+  },
+  "2": {
+    "parameters_col0_row0_slice0_sx_sy_sz": [
+      12.738441862292733,
+      426.7728214166529,
+      -8.566204581082319,
+      82.96632412790765,
+      82.12356148626296,
+      84.69512113078638
+    ],
+    "units": "index intercepts and voxels per local millimeter, y axis decreases with row",
+    "fit_layers": [
+      47,
+      75,
+      111,
+      155,
+      193,
+      225
+    ],
+    "independent_check_layers": [
+      63,
+      98,
+      137,
+      179,
+      214
+    ],
+    "validation_count": 5297,
+    "validation_pearson_r": 0.921105890637845,
+    "validation_rmse_full_scale": 0.010294355772565001,
+    "reflected_y_rmse": 0.04619371936160861,
+    "raw_DN_to_registered_intensity_gain": 1.576134594987513e-05,
+    "raw_DN_to_registered_intensity_offset": 0.1723187455890305,
+    "held_interior_spine_texture_r": 0.00987072865828671,
+    "interpretation": "Diagnostic only. All physical coordinates use independent external flat-face datums.",
+    "candidate_center_transform": "Non-target flat faces and fixed physical voxel pitch.",
+    "candidate_center_col0_row0_slice0_sx_sy_sz": [
+      10.895106690739283,
+      429.7499802942742,
+      -9.851810397837426,
+      83.68200836820083,
+      83.68200836820083,
+      83.68200836820083
+    ],
+    "estimated_air_DN": 16067.8818359375,
+    "estimated_matrix_DN": 23523.845703125,
+    "interior_domain_coarse_voxels": 1116281,
+    "voxels_over_45_percent_local_contrast": 349,
+    "connected_components": 15,
+    "size_and_core_eligible": 2,
+    "passed_3d_span": 2,
+    "passed_enclosure_at_40_50_60_percent": 0,
+    "rejected_enclosure": 2,
+    "count_by_min_core_threshold": {
+      "8": 0,
+      "16": 0,
+      "27": 0
+    },
+    "first_tiff_suffix_at_z_index_zero": 0,
+    "sha256_source": "29fe8bb8cdd547bdb06a749081999ccd1406ded602f520c833bae8a9875a445c"
+  },
+  "3": {
+    "parameters_col0_row0_slice0_sx_sy_sz": [
+      7.882791927977903,
+      432.26725040341563,
+      -8.992226516884395,
+      83.59786937700724,
+      83.39540578529817,
+      83.43711549768446
+    ],
+    "units": "index intercepts and voxels per local millimeter, y axis decreases with row",
+    "fit_layers": [
+      47,
+      75,
+      111,
+      155,
+      193,
+      225
+    ],
+    "independent_check_layers": [
+      63,
+      98,
+      137,
+      179,
+      214
+    ],
+    "validation_count": 5297,
+    "validation_pearson_r": 0.9655487646307944,
+    "validation_rmse_full_scale": 0.008400873219503802,
+    "reflected_y_rmse": 0.05031366876834456,
+    "raw_DN_to_registered_intensity_gain": 1.7859133928410404e-05,
+    "raw_DN_to_registered_intensity_offset": -0.02354889971427976,
+    "held_interior_spine_texture_r": -0.06763138801148862,
+    "interpretation": "Diagnostic only. All physical coordinates use independent external flat-face datums.",
+    "candidate_center_transform": "Non-target flat faces and fixed physical voxel pitch.",
+    "candidate_center_col0_row0_slice0_sx_sy_sz": [
+      10.02797618913604,
+      429.8881660980527,
+      -10.325085224840905,
+      83.68200836820083,
+      83.68200836820083,
+      83.68200836820083
+    ],
+    "estimated_air_DN": 24994.201171875,
+    "estimated_matrix_DN": 31713.96484375,
+    "interior_domain_coarse_voxels": 1121593,
+    "voxels_over_45_percent_local_contrast": 877,
+    "connected_components": 20,
+    "size_and_core_eligible": 8,
+    "passed_3d_span": 6,
+    "passed_enclosure_at_40_50_60_percent": 2,
+    "rejected_enclosure": 4,
+    "count_by_min_core_threshold": {
+      "8": 2,
+      "16": 2,
+      "27": 2
+    },
+    "first_tiff_suffix_at_z_index_zero": 0,
+    "sha256_source": "a0946fb818fcb9f80f045c9e17c6d1b71200915cf8272304f72659a0d6f7ad14"
+  },
+  "4": {
+    "parameters_col0_row0_slice0_sx_sy_sz": [
+      5.833021792238039,
+      432.2646150261322,
+      -16.43582322850944,
+      84.08625317989575,
+      83.95191019925119,
+      85.09346012308681
+    ],
+    "units": "index intercepts and voxels per local millimeter, y axis decreases with row",
+    "fit_layers": [
+      47,
+      75,
+      111,
+      155,
+      193,
+      225
+    ],
+    "independent_check_layers": [
+      63,
+      98,
+      137,
+      179,
+      214
+    ],
+    "validation_count": 5297,
+    "validation_pearson_r": 0.9668946637616459,
+    "validation_rmse_full_scale": 0.009031722446763606,
+    "reflected_y_rmse": 0.05090625452072971,
+    "raw_DN_to_registered_intensity_gain": 2.0783854652671358e-05,
+    "raw_DN_to_registered_intensity_offset": 0.13220411571566065,
+    "held_interior_spine_texture_r": -0.013520979804054556,
+    "interpretation": "Diagnostic only. All physical coordinates use independent external flat-face datums.",
+    "candidate_center_transform": "Non-target flat faces and fixed physical voxel pitch.",
+    "candidate_center_col0_row0_slice0_sx_sy_sz": [
+      9.665451226152015,
+      429.1955103288759,
+      -13.89044097277906,
+      83.68200836820083,
+      83.68200836820083,
+      83.68200836820083
+    ],
+    "estimated_air_DN": 13649.7958984375,
+    "estimated_matrix_DN": 19752.171875,
+    "interior_domain_coarse_voxels": 1126130,
+    "voxels_over_45_percent_local_contrast": 357,
+    "connected_components": 20,
+    "size_and_core_eligible": 1,
+    "passed_3d_span": 1,
+    "passed_enclosure_at_40_50_60_percent": 0,
+    "rejected_enclosure": 1,
+    "count_by_min_core_threshold": {
+      "8": 0,
+      "16": 0,
+      "27": 0
+    },
+    "first_tiff_suffix_at_z_index_zero": 0,
+    "sha256_source": "3093c887ea57801680e5771fee11c6422a4e9a2359ee1cce743b460f96a87779"
+  }
+}

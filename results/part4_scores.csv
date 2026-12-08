@@ -1,0 +1,4 @@
+method,budget,reviewed,eligible_regions,eligible_candidates,found,missed,recall,regions_with_candidate,region_yield,uniform_expected_recall
+edge_and_overhang,0.05,523,10464,0,0,0,,0,0.0,0.04998088685015291
+edge_and_overhang,0.1,1046,10464,0,0,0,,0,0.0,0.09996177370030582
+edge_and_overhang,0.2,2092,10464,0,0,0,,0,0.0,0.19992354740061163

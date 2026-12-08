@@ -1,0 +1,12 @@
+{
+  "known_injected_interior_spheres_over_size_floor": 1,
+  "detected_interior_spheres": 1,
+  "undersize_sphere_accepted": false,
+  "known_exterior_connected_pocket_rejected": true,
+  "center_index_error_voxels": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scope": "Algorithm implementation check on a synthetic volume; not a scanner detection-limit measurement."
+}

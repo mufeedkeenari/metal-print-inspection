@@ -1,0 +1,254 @@
+{
+  "1": {
+    "surface_parameters_col0_row0_slice0_sx_sy_sz": [
+      9.544485072932673,
+      429.2731457810272,
+      -9.614861170087124,
+      83.68200836820083,
+      83.68200836820083,
+      83.68200836820083
+    ],
+    "axis_convention": "column = c0+sx*x; row = r0-sy*y; slice = z0+sz*z; indices zero-based",
+    "voxel_pitch_mm": 0.01195,
+    "x_face_spacing_mm": 8.886698905482236,
+    "y_face_spacing_mm": 4.905515595430136,
+    "max_held_face_median_shift_um": 1.278645646572113,
+    "max_held_surface_p95_abs_residual_um": 82.96404948363971,
+    "face_datums": {
+      "x0": {
+        "calibration_points": 280,
+        "independent_points": 320,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 14.285116642713547,
+        "held_median_minus_fitted_face_um": -0.04256291314959526,
+        "held_median_minus_nominal_plane_um_index_direction": 56.60798434573184,
+        "held_abs_residual_to_nominal_plane_p95_um": 82.96404948363971
+      },
+      "x9": {
+        "calibration_points": 280,
+        "independent_points": 320,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 757.9419288169593,
+        "held_median_minus_fitted_face_um": 0.6555555667437147,
+        "held_median_minus_nominal_plane_um_index_direction": -55.99499169213705,
+        "held_abs_residual_to_nominal_plane_p95_um": 72.63585667875488
+      },
+      "y0": {
+        "calibration_points": 1148,
+        "independent_points": 1312,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 425.3198234140873,
+        "held_median_minus_fitted_face_um": -0.9958683535456658,
+        "held_median_minus_nominal_plane_um_index_direction": -48.23807063847765,
+        "held_abs_residual_to_nominal_plane_p95_um": 62.51519904121742
+      },
+      "y5": {
+        "calibration_points": 1148,
+        "independent_points": 1312,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 14.816426306962967,
+        "held_median_minus_fitted_face_um": 1.278645646572113,
+        "held_median_minus_nominal_plane_um_index_direction": 48.52084793150409,
+        "held_abs_residual_to_nominal_plane_p95_um": 63.59164556454853
+      },
+      "z5": {
+        "calibration_points": 1312,
+        "independent_points": 1189,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 408.79518067091703,
+        "held_median_minus_fitted_face_um": -0.25440032593905926,
+        "held_median_minus_nominal_plane_um_index_direction": -0.25440032593905926,
+        "held_abs_residual_to_nominal_plane_p95_um": 22.674195669218896
+      }
+    }
+  },
+  "2": {
+    "surface_parameters_col0_row0_slice0_sx_sy_sz": [
+      10.895106690739283,
+      429.7499802942742,
+      -9.851810397837426,
+      83.68200836820083,
+      83.68200836820083,
+      83.68200836820083
+    ],
+    "axis_convention": "column = c0+sx*x; row = r0-sy*y; slice = z0+sz*z; indices zero-based",
+    "voxel_pitch_mm": 0.01195,
+    "x_face_spacing_mm": 8.901788611513883,
+    "y_face_spacing_mm": 4.911661767876893,
+    "max_held_face_median_shift_um": 5.795138148218394,
+    "max_held_surface_p95_abs_residual_um": 68.1059235846544,
+    "face_datums": {
+      "x0": {
+        "calibration_points": 280,
+        "independent_points": 320,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 15.004369807313196,
+        "held_median_minus_fitted_face_um": -2.8402111845614857,
+        "held_median_minus_nominal_plane_um_index_direction": 46.265483058496784,
+        "held_abs_residual_to_nominal_plane_p95_um": 68.1059235846544
+      },
+      "x9": {
+        "calibration_points": 280,
+        "independent_points": 320,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 759.9239188879728,
+        "held_median_minus_fitted_face_um": 5.795138148218394,
+        "held_median_minus_nominal_plane_um_index_direction": -43.3105560948392,
+        "held_abs_residual_to_nominal_plane_p95_um": 61.61073964475371
+      },
+      "y0": {
+        "calibration_points": 1148,
+        "independent_points": 1312,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 426.0538199543953,
+        "held_median_minus_fitted_face_um": -1.583681994304061,
+        "held_median_minus_nominal_plane_um_index_direction": -45.75279805585727,
+        "held_abs_residual_to_nominal_plane_p95_um": 59.96119363524005
+      },
+      "y5": {
+        "calibration_points": 1148,
+        "independent_points": 1312,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 15.036098793148994,
+        "held_median_minus_fitted_face_um": 1.2102306049317122,
+        "held_median_minus_nominal_plane_um_index_direction": 45.37934666648492,
+        "held_abs_residual_to_nominal_plane_p95_um": 60.67018286138758
+      },
+      "z5": {
+        "calibration_points": 1312,
+        "independent_points": 1189,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 408.55823144316673,
+        "held_median_minus_fitted_face_um": -1.65742556899786,
+        "held_median_minus_nominal_plane_um_index_direction": -1.65742556899786,
+        "held_abs_residual_to_nominal_plane_p95_um": 16.880506338346738
+      }
+    }
+  },
+  "3": {
+    "surface_parameters_col0_row0_slice0_sx_sy_sz": [
+      10.02797618913604,
+      429.8881660980527,
+      -10.325085224840905,
+      83.68200836820083,
+      83.68200836820083,
+      83.68200836820083
+    ],
+    "axis_convention": "column = c0+sx*x; row = r0-sy*y; slice = z0+sz*z; indices zero-based",
+    "voxel_pitch_mm": 0.01195,
+    "x_face_spacing_mm": 8.935154462333024,
+    "y_face_spacing_mm": 4.938923315685709,
+    "max_held_face_median_shift_um": 2.9120119735598564,
+    "max_held_surface_p95_abs_residual_um": 50.055756977572635,
+    "face_datums": {
+      "x0": {
+        "calibration_points": 280,
+        "independent_points": 320,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 12.74117860198021,
+        "held_median_minus_fitted_face_um": -2.9120119735598564,
+        "held_median_minus_nominal_plane_um_index_direction": 29.51075685992796,
+        "held_abs_residual_to_nominal_plane_p95_um": 50.055756977572635
+      },
+      "x9": {
+        "calibration_points": 280,
+        "independent_points": 320,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 760.4528490900993,
+        "held_median_minus_fitted_face_um": 2.854401171952486,
+        "held_median_minus_nominal_plane_um_index_direction": -29.56836766153465,
+        "held_abs_residual_to_nominal_plane_p95_um": 46.660452522783395
+      },
+      "y0": {
+        "calibration_points": 1148,
+        "independent_points": 1312,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 427.33265629410744,
+        "held_median_minus_fitted_face_um": -1.3125706166028976,
+        "held_median_minus_nominal_plane_um_index_direction": -31.850912773748707,
+        "held_abs_residual_to_nominal_plane_p95_um": 45.053793634613825
+      },
+      "y5": {
+        "calibration_points": 1148,
+        "independent_points": 1312,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 14.03363406099379,
+        "held_median_minus_fitted_face_um": 0.4036007427610457,
+        "held_median_minus_nominal_plane_um_index_direction": 30.941942899906856,
+        "held_abs_residual_to_nominal_plane_p95_um": 44.94748197027467
+      },
+      "z5": {
+        "calibration_points": 1312,
+        "independent_points": 1189,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 408.08495661616325,
+        "held_median_minus_fitted_face_um": -0.816661261022091,
+        "held_median_minus_nominal_plane_um_index_direction": -0.816661261022091,
+        "held_abs_residual_to_nominal_plane_p95_um": 15.991927585601799
+      }
+    }
+  },
+  "4": {
+    "surface_parameters_col0_row0_slice0_sx_sy_sz": [
+      9.665451226152015,
+      429.1955103288759,
+      -13.89044097277906,
+      83.68200836820083,
+      83.68200836820083,
+      83.68200836820083
+    ],
+    "axis_convention": "column = c0+sx*x; row = r0-sy*y; slice = z0+sz*z; indices zero-based",
+    "voxel_pitch_mm": 0.01195,
+    "x_face_spacing_mm": 8.955450513369497,
+    "y_face_spacing_mm": 4.966748675899208,
+    "max_held_face_median_shift_um": 2.794520147982985,
+    "max_held_surface_p95_abs_residual_um": 40.445507814865145,
+    "face_datums": {
+      "x0": {
+        "calibration_points": 280,
+        "independent_points": 320,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 11.529446482658386,
+        "held_median_minus_fitted_face_um": -2.4724810048937798,
+        "held_median_minus_nominal_plane_um_index_direction": 19.802262310357357,
+        "held_abs_residual_to_nominal_plane_p95_um": 40.445507814865145
+      },
+      "x9": {
+        "calibration_points": 280,
+        "independent_points": 320,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 760.9395312834531,
+        "held_median_minus_fitted_face_um": 2.794520147982985,
+        "held_median_minus_nominal_plane_um_index_direction": -19.480223167267468,
+        "held_abs_residual_to_nominal_plane_p95_um": 36.415840473946965
+      },
+      "y0": {
+        "calibration_points": 1146,
+        "independent_points": 1311,
+        "rejected_crossings": 3,
+        "fitted_face_median_index": 427.8042415380478,
+        "held_median_minus_fitted_face_um": 0.6781088955700397,
+        "held_median_minus_nominal_plane_um_index_direction": -15.947553154826013,
+        "held_abs_residual_to_nominal_plane_p95_um": 30.557018944620935
+      },
+      "y5": {
+        "calibration_points": 1147,
+        "independent_points": 1311,
+        "rejected_crossings": 2,
+        "fitted_face_median_index": 12.176737278699875,
+        "held_median_minus_fitted_face_um": 1.2950675144791604,
+        "held_median_minus_nominal_plane_um_index_direction": 17.920729564875213,
+        "held_abs_residual_to_nominal_plane_p95_um": 33.042545097321124
+      },
+      "z5": {
+        "calibration_points": 1312,
+        "independent_points": 1189,
+        "rejected_crossings": 0,
+        "fitted_face_median_index": 404.5196008682251,
+        "held_median_minus_fitted_face_um": -0.8543929874897004,
+        "held_median_minus_nominal_plane_um_index_direction": -0.8543929874897004,
+        "held_abs_residual_to_nominal_plane_p95_um": 19.724179933369157
+      }
+    }
+  }
+}

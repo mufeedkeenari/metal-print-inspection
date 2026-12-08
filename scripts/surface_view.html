@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Choose where to inspect a printed metal part, then check your choices against measured X-ray CT.">
+<title>Metal print inspection · Overhangs</title>
+<style>
+:root{color-scheme:light;--ink:#192923;--muted:#51615b;--line:#c9d2cc;--paper:#f4f6f1;--green:#0d6855;--light:#dfe7df;--rust:#bf4830}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main,header,footer{max-width:1230px;margin:auto;padding:0 clamp(16px,4vw,55px)}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:18px 0;font-size:.88rem}nav strong{margin-right:auto}a{color:#165d50;text-underline-offset:3px}nav a[aria-current]{font-weight:700;color:var(--ink)}
+h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em;font-size:clamp(2.65rem,6.7vw,5.3rem);line-height:1;margin:0 0 16px}h2{font-size:1.18rem;margin:0 0 10px}p{margin:0 0 12px}.muted,small{color:var(--muted)}.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:12px;padding:28px 0 22px}.hero p{max-width:590px;font-size:1.07rem}.model{position:relative;text-align:center}.model canvas{width:100%;height:220px;display:block;touch-action:pan-y;cursor:grab}.model small{font-size:.75rem}
+.controls{padding:16px 0;border-block:1px solid var(--line);display:flex;gap:20px;align-items:end;flex-wrap:wrap}.controls label{display:grid;gap:4px;font-weight:600;font-size:.8rem}select,button{font:inherit}.controls select,.action{min-height:40px;padding:7px 12px;border:1px solid #77867d;border-radius:5px;background:white;color:var(--ink)}.controls .action{background:var(--green);border-color:var(--green);color:white;font-weight:700;cursor:pointer}.counts{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.88rem}
+.bodygrid{display:grid;grid-template-columns:1.25fr .85fr;gap:22px;margin:24px 0}.card{background:white;border:1px solid var(--line);border-radius:8px;padding:clamp(16px,2vw,25px)}.legend{font-size:.8rem;color:var(--muted);margin-bottom:18px}.sw{display:inline-block;height:10px;width:10px;border-radius:2px;margin:0 3px 0 9px}.sw:first-child{margin-left:0}.mapname{font-size:.88rem;margin:14px 0 6px}.patchmap{display:grid;gap:2px;max-width:520px}.cell{display:block;min-width:0;width:100%;aspect-ratio:1.25;border:0;background:var(--light);border-radius:2px;cursor:pointer;padding:0}.cell.chosen{background:var(--green)}.cell.unknown{background-image:repeating-linear-gradient(45deg,transparent 0px,transparent 2px,#596d6440 2px,#596d6440 4px)}.cell.positive{box-shadow:inset 0 0 0 2px var(--rust)}.cell.active{outline:2px solid #1a2722;outline-offset:1px}.cell:focus-visible{outline:3px solid #121917;z-index:1}button:focus-visible,select:focus-visible{outline:3px solid #1877af;outline-offset:2px}
+.badge{display:inline-block;color:#45544e;font:12px ui-monospace,monospace;margin-bottom:6px}.data{margin:12px 0;display:grid;gap:0}.data div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}.data dd{margin:0;font-variant-numeric:tabular-nums}.chart{width:100%;height:auto;display:block}.result{padding:10px 14px;background:#ecf3ed;border-left:3px solid var(--green);margin:10px 0}.readout{font-size:.87rem}.section{margin:22px 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:7px 5px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}footer{padding-bottom:34px;color:var(--muted);font-size:.85rem}details{margin:8px 0 18px}summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){.hero,.bodygrid{grid-template-columns:1fr}.hero{gap:0}.model canvas{height:158px}.counts{margin-left:0}.controls{gap:10px}.card{padding:15px}nav{gap:12px}.patchmap{gap:1px}}
+</style></head><body>
+<header><nav aria-label="Case studies"><strong>Metal print inspection</strong><a aria-current="page" href="index.html">Overhangs</a><a href="interior.html">Interior pores</a><a href="thermal.html">Thermal imaging</a><a href="https://github.com/mufeedkeenari/metal-print-inspection">GitHub ↗</a></nav></header>
+<main><section class="hero"><div><h1>Where would you inspect first?</h1><p>Choose which patches of a nickel-alloy print to review. Then open the X-ray CT and see where excess metal actually formed.</p><small>NIST Overhang X4 · Part 4 of 4 · Laser powder bed fusion</small></div><div class="model"><canvas id="shape" width="720" height="290" aria-label="Rotatable CAD wireframe with review patches">Use the patch maps below to inspect the part.</canvas><small>Drag to rotate the design. The colored patches are on the wedge and bore roof.</small></div></section>
+<section class="controls" aria-label="Review settings"><label>Inspection strategy<select id="method"><option value="geometry_sensors">Geometry, commands and sensors</option><option value="geometry_commands">Geometry and commands</option><option value="prior_parts">Same patch on earlier parts</option><option value="manual">Pick my own patches</option></select></label><label>Review budget<select id="budget"><option value=".05">5%</option><option value=".10" selected>10%</option><option value=".20">20%</option></select></label><button type="button" id="reveal" class="action">Reveal CT</button><span id="counts" class="counts" aria-live="polite"></span></section>
+<div class="bodygrid"><section class="card"><h2>Inspection map</h2><p id="help" class="readout"></p><div class="legend"><i class="sw" style="background:var(--light)"></i>Available <i class="sw" style="background:var(--green)"></i>Selected <span id="ctkey" hidden><i class="sw" style="border:2px solid var(--rust)"></i>Excess material · hatching = unreadable CT</span></div><div id="maps"></div><small>Each tile covers 0.25 × 0.25 mm of surface. Columns follow the surface. Rows run along the part’s long axis.</small></section>
+<section class="card" aria-label="Selected patch"><span class="badge" id="patchid"></span><h2>Patch measurements</h2><dl class="data" id="panel"></dl><div id="ctpanel"><p class="muted">Reveal CT to see the measured surface at this patch.</p></div></section></div>
+<section class="card section" id="comparison" hidden><h2>What the review found</h2><p class="readout" id="summary"></p><div style="overflow:auto"><table><thead><tr><th>Strategy</th><th>Reviewed</th><th>Found</th><th>Missed</th><th>Unreadable picks</th></tr></thead><tbody id="scorebody"></tbody></table></div></section>
+<details><summary>How this replay was measured</summary><p>Every ranking was fixed using parts 1–3 before measuring the overhang surfaces of part 4. The two surfaces were split into equal-area patches. At 25 locations per patch, the local CT transition from metal to air was measured along the normal to the CAD surface. Positive displacement means extra material protrudes into the nominal air space.</p><p>The score counts patches exceeding a threshold set from the development parts. Neighboring patches can describe the same physical feature. All four parts share one build and a single machine. See the repository for threshold sensitivity, calibration checks, exact counts and reproduction commands.</p></details></main>
+<footer>Measurement data from NIST. <a href="https://doi.org/10.6028/NIST.AMS.100-69">Registered process measurements</a> · <a href="https://doi.org/10.18434/mds2-2291">Original CT</a></footer>
+<script id="data" type="application/json">__PAYLOAD__</script><script>
+"use strict";
+const d=JSON.parse(document.getElementById("data").textContent), rows=d.rows, byId=new Map(rows.map(r=>[r.patch,r]));
+const el=id=>document.getElementById(id), names={prior_parts:"Same patch on earlier parts",geometry_commands:"Geometry and commands",geometry_sensors:"Geometry, commands and sensors",manual:"Your selection"};
+let active=rows.find(r=>r.geometry_sensors===1), shown=false, manual=new Set(), yaw=-0.62, tilt=0.38;
+const cells=new Map(), cap=()=>Math.floor(rows.length*Number(el("budget").value)), method=()=>el("method").value;
+function picked(r,m=method()){return m==="manual"?manual.has(r.patch):r[m]<=cap()}
+const positive=r=>r.offset_50_mm!==null&&r.offset_50_mm>=d.threshold;
+function makeMaps(){
+ for(const [key,title] of [["wedge","Wedge underside"],["bore","Bore roof"]]){
+  const group=rows.filter(r=>r.surface===key).sort((a,b)=>a.i-b.i||a.j-b.j);
+  const heading=document.createElement("h3");heading.className="mapname";heading.textContent=title;el("maps").append(heading);
+  const map=document.createElement("div");map.className="patchmap";map.style.gridTemplateColumns="repeat("+new Set(group.map(r=>r.j)).size+",1fr)";
+  for(const r of group){const b=document.createElement("button");b.type="button";b.className="cell";b.title=r.patch;b.setAttribute("aria-label","Inspect "+r.patch);b.onclick=()=>{active=r;if(method()==="manual"&&!shown){if(manual.has(r.patch))manual.delete(r.patch);else if(manual.size<cap())manual.add(r.patch)}redraw()};cells.set(r.patch,b);map.append(b)}el("maps").append(map)
+ }
+}
+function item(label,value){return "<div><dt>"+label+"</dt><dd>"+value+"</dd></div>"}
+function profile(r){
+ const raw=d.profiles[r.patch],avg=raw[0].map((_,j)=>{const pts=raw.map(v=>v[j]).filter(Number.isFinite);return pts.length?pts.reduce((a,b)=>a+b)/pts.length:null}),finite=avg.filter(Number.isFinite),lo=Math.min(...finite)-400,hi=Math.max(...finite)+400;
+ if(!finite.length)return "<p>CT profile unavailable at this patch.</p>";
+ const line=avg.map((y,i)=>Number.isFinite(y)?(26+280*i/(avg.length-1)).toFixed(1)+","+(11+88*(hi-y)/(hi-lo)).toFixed(1):"").join(" ");
+ return '<svg class="chart" viewBox="0 0 326 126" role="img" aria-label="Mean CT intensity along five central surface normals"><line x1="166" y1="5" x2="166" y2="100" stroke="#a66b40" stroke-dasharray="4 3"/><polyline fill="none" stroke="#0d6855" stroke-width="2.5" points="'+line+'"/><g fill="#51615b" font-size="10"><text x="8" y="119">−0.6 mm · metal</text><text x="150" y="119">CAD</text><text x="248" y="119">+0.6 mm · air</text></g></svg>';
+}
+function drawModel(){
+ const c=el("shape"),g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
+ const w=Math.abs(9*Math.cos(yaw))+Math.abs(5*Math.sin(yaw)),h=Math.abs(9*Math.sin(yaw)*Math.sin(tilt))+Math.abs(5*Math.cos(yaw)*Math.sin(tilt))+Math.abs(5*Math.cos(tilt)),scale=Math.min((c.width-30)/w,(c.height-28)/h);
+ function project(p){let [x,y,z]=p;x-=4.5;y-=2.5;z-=2.5;return [c.width/2+scale*(Math.cos(yaw)*x-Math.sin(yaw)*y),c.height/2+scale*((Math.sin(yaw)*x+Math.cos(yaw)*y)*Math.sin(tilt)-z*Math.cos(tilt))]}
+ function line(path){g.beginPath();path.forEach((p,i)=>{const q=project(p);if(!i)g.moveTo(...q);else g.lineTo(...q)});g.stroke()}
+ g.lineWidth=1.3;g.strokeStyle="#85998c";for(const x of [0,6,9])line(x===9?[[x,0,0],[x,0,5],[x,5,5],[x,0,0]]:[[x,0,0],[x,5,0],[x,5,5],[x,0,5],[x,0,0]]);
+ for(const [y,z,stop] of [[0,0,9],[5,0,6],[0,5,9],[5,5,9]])line([[0,y,z],[stop,y,z]]);
+ for(const x of [0,3])line(Array.from({length:65},(_,i)=>[x,2.5+2*Math.cos(i*Math.PI/32),2.5+2*Math.sin(i*Math.PI/32)]));
+ for(const r of rows){const q=project([r.x_mm,r.y_mm,r.z_mm]);g.fillStyle=shown&&positive(r)?"#bf4830":picked(r)?"#0d6855":"#aebeb2";g.fillRect(q[0]-1.8,q[1]-1.8,3.6,3.6)}
+ const p=project([active.x_mm,active.y_mm,active.z_mm]);g.beginPath();g.arc(...p,5,0,Math.PI*2);g.strokeStyle="#16251f";g.lineWidth=2;g.stroke();
+}
+function redraw(){
+ const n=cap(),m=method(),r=active;
+ for(const v of rows){const b=cells.get(v.patch);b.className="cell"+(picked(v)?" chosen":"")+(shown&&positive(v)?" positive":"")+(shown&&v.offset_50_mm===null?" unknown":"")+(v===r?" active":"");b.setAttribute("aria-pressed",String(picked(v)))}
+ el("counts").textContent=(m==="manual"?manual.size:n)+" / "+n+" patches selected · "+rows.length+" available";
+ el("help").textContent=m==="manual"&&!shown?"Click tiles to add or remove them from your review list.":"Click a tile to examine its print-time measurements.";
+ el("patchid").textContent=r.patch;el("panel").innerHTML=item("Mean laser power",r.power_w_mean.toFixed(1)+" W")+item("Mean scan speed",r.speed_mm_s_mean.toFixed(0)+" mm/s")+item("Mean melt-pool area",r.mp_area_mm2_mean.toFixed(3)+" mm²")+item("Position (x, y, z)",[r.x_mm,r.y_mm,r.z_mm].map(v=>v.toFixed(2)).join(", ")+" mm");
+ el("ctpanel").innerHTML=shown?'<p class="result">'+(r.offset_50_mm===null?"Surface unreadable":(1000*r.offset_50_mm).toFixed(0)+" µm signed surface offset")+'</p>'+profile(r)+'<small>Mean CT intensity along five central normals. The offset uses up to 25 normals.</small>':'<p class="muted">Reveal CT to see the measured surface at this patch.</p>';
+ el("reveal").textContent=shown?"Hide CT":"Reveal CT";el("ctkey").hidden=!shown;el("comparison").hidden=!shown;
+ if(shown){const total=rows.filter(positive).length;el("summary").textContent=total+" patches reached the development-set threshold of "+(1000*d.threshold).toFixed(0)+" µm. "+rows.filter(v=>v.offset_50_mm===null).length+" patches had an unreadable CT boundary.";el("scorebody").innerHTML=Object.keys(names).filter(k=>k!=="manual"||m==="manual"||manual.size).map(k=>{const sel=rows.filter(v=>picked(v,k)),f=sel.filter(positive).length;return "<tr><td>"+names[k]+"</td><td>"+sel.length+"</td><td>"+f+"</td><td>"+(total-f)+"</td><td>"+sel.filter(v=>v.offset_50_mm===null).length+"</td></tr>"}).join("")}
+ drawModel()
+}
+el("reveal").onclick=()=>{shown=!shown;redraw()};el("method").onchange=()=>{shown=false;redraw()};el("budget").onchange=()=>{shown=false;manual=new Set([...manual].slice(0,cap()));redraw()};
+let last=null;el("shape").onpointerdown=e=>{last=[e.clientX,e.clientY];el("shape").setPointerCapture(e.pointerId)};el("shape").onpointerup=()=>last=null;el("shape").onpointercancel=()=>last=null;el("shape").onpointermove=e=>{if(last){yaw+=(e.clientX-last[0])*.012;tilt=Math.max(-1.25,Math.min(1.25,tilt+(e.clientY-last[1])*.012));last=[e.clientX,e.clientY];drawModel()}};
+makeMaps();redraw();
+</script></body></html>

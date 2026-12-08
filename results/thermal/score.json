@@ -1,0 +1,88 @@
+{
+  "unit": "XCT-labeled thermal frame",
+  "held_total": 469,
+  "held_positive": 18,
+  "held_negative": 451,
+  "held_positive_by_layer": {
+    "1": 8,
+    "2": 6,
+    "3": 1,
+    "40": 1,
+    "49": 1,
+    "58": 1
+  },
+  "held_first_three_layers_found_by_location_at_10pct": 15,
+  "thermal_only_frame_ids_at_10pct": [
+    1071,
+    1294,
+    1510
+  ],
+  "thermal_only_layers_at_10pct": [
+    40,
+    49,
+    58
+  ],
+  "ranking_sha256": "246950ea1f642825fa8c4e4ec7cbeea4998bf11ac924d3d145c92c83b27fef36",
+  "budgets": [
+    {
+      "budget_percent": 5,
+      "reviewed": 23,
+      "uniform_expected_found": 0.8827292110874201,
+      "uniform_expected_recall": 0.04904051172707889,
+      "methods": {
+        "location": {
+          "positive_frames_found": 15,
+          "positive_frames_missed": 3,
+          "recall": 0.8333333333333334,
+          "yield": 0.6521739130434783
+        },
+        "location_thermal": {
+          "positive_frames_found": 17,
+          "positive_frames_missed": 1,
+          "recall": 0.9444444444444444,
+          "yield": 0.7391304347826086
+        }
+      }
+    },
+    {
+      "budget_percent": 10,
+      "reviewed": 46,
+      "uniform_expected_found": 1.7654584221748402,
+      "uniform_expected_recall": 0.09808102345415778,
+      "methods": {
+        "location": {
+          "positive_frames_found": 15,
+          "positive_frames_missed": 3,
+          "recall": 0.8333333333333334,
+          "yield": 0.32608695652173914
+        },
+        "location_thermal": {
+          "positive_frames_found": 18,
+          "positive_frames_missed": 0,
+          "recall": 1.0,
+          "yield": 0.391304347826087
+        }
+      }
+    },
+    {
+      "budget_percent": 20,
+      "reviewed": 93,
+      "uniform_expected_found": 3.5692963752665245,
+      "uniform_expected_recall": 0.19829424307036247,
+      "methods": {
+        "location": {
+          "positive_frames_found": 15,
+          "positive_frames_missed": 3,
+          "recall": 0.8333333333333334,
+          "yield": 0.16129032258064516
+        },
+        "location_thermal": {
+          "positive_frames_found": 18,
+          "positive_frames_missed": 0,
+          "recall": 1.0,
+          "yield": 0.1935483870967742
+        }
+      }
+    }
+  ]
+}

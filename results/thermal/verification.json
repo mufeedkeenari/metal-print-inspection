@@ -1,0 +1,11 @@
+{
+  "source_class_counts": {
+    "0": 1493,
+    "1": 71
+  },
+  "all_six_budget_and_model_hit_counts_verified": true,
+  "nearest_train_test_distance_mm_by_pairwise_check": 3.870000000000001,
+  "held_labels_flipped": 469,
+  "rankings_sha256_after_held_labels_flipped": "246950ea1f642825fa8c4e4ec7cbeea4998bf11ac924d3d145c92c83b27fef36",
+  "unchanged_rankings": true
+}

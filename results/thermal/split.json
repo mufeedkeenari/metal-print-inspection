@@ -1,0 +1,17 @@
+{
+  "test_y_bounds_mm": [
+    23.958750000000002,
+    39.93125
+  ],
+  "buffer_mm": 1.0,
+  "closest_train_test_centers_mm": 3.870000000000001,
+  "source_frames": 1564,
+  "source_layers": 60,
+  "training_frames": 983,
+  "training_positive": 49,
+  "buffer_frames": 112,
+  "held_frames": 469,
+  "held_layers": 60,
+  "missing_predictor_values": 0,
+  "ranking_sha256": "246950ea1f642825fa8c4e4ec7cbeea4998bf11ac924d3d145c92c83b27fef36"
+}

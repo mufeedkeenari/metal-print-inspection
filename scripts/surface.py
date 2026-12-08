@@ -99,7 +99,8 @@ def measure(part):
         if part == 4:
             # Display the actual 5 nearest-neighbor surface profiles at the middle axial coordinate.
             strip = profiles.reshape(5, 5, -1)[:, 2, :]
-            images[item["patch"]] = np.round(strip[:, ::2]).astype(int).tolist()
+            images[item["patch"]] = [[int(round(value)) if np.isfinite(value) else None
+                                      for value in line] for line in strip[:, ::2]]
         records.append(result)
     pd.DataFrame(records).to_csv(OUT / f"measurements_part{part}.csv", index=False)
     if images:

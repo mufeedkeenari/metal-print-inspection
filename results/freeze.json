@@ -1,0 +1,72 @@
+{
+  "ranking_sha256": "3f0a4e0dbb44c99c1e089607eec792cd19253200a26d912f5ded7528cc26cd23",
+  "training_parts": [
+    1,
+    2,
+    3
+  ],
+  "held_part": 4,
+  "development_regions": 31392,
+  "development_candidates_eligible": 0,
+  "development_candidates_total": 0,
+  "held_regions": 10464,
+  "supervised_status": "no eligible training candidates",
+  "geometry_features": [
+    "x_mm",
+    "y_mm",
+    "z_mm",
+    "design_surface_distance_mm",
+    "design_downskin_distance_mm"
+  ],
+  "additional_sensor_features": [
+    "power_w_mean",
+    "power_w_std",
+    "speed_mm_s_mean",
+    "speed_mm_s_std",
+    "position_error_mm_mean",
+    "position_error_mm_std",
+    "mp_length_mm_mean",
+    "mp_length_mm_std",
+    "mp_width_mm_mean",
+    "mp_width_mm_std",
+    "mp_area_mm2_mean",
+    "mp_area_mm2_std",
+    "spread_b_dl_mean",
+    "spread_b_dl_std",
+    "spread_c_dl_mean",
+    "spread_c_dl_std",
+    "exposure_b_dl_mean",
+    "exposure_b_dl_std",
+    "exposure_c_dl_mean",
+    "exposure_c_dl_std",
+    "cmd_power_w_mean",
+    "cmd_speed_mm_s_mean",
+    "mp_zero_fraction"
+  ],
+  "model": {
+    "loss": "poisson",
+    "max_iter": 80,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 50,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 1709
+  },
+  "budget_fractions": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "input_sha256": {
+    "results/process/regions.csv.gz": "03b7a10bb7d248b76ee737702b23eb4e80b6903952ce6608ce81c2b5baadc54a",
+    "results/process/features.json": "c9595bbbfdb45936ba224d401630a093e73da814e461e47724adeb79f0c22d51",
+    "results/design_geometry.csv": "82b247d06acec65422efe531d35478493149cfb0e2124d58a30434122cf6b68b",
+    "PILOT.md": "43ebab7225bcde86cfb009e9cb61cbfb9e23b0d8c2c23e3309ae8deddcc27ebd",
+    "outputs/indication_review.csv": "9e9b0d5d88283b63d2660b133ea33748801a39dd8dbc9d4157811f311add3325",
+    "scripts/inspection.py": "c54dca55f8275126a780bdb6885737b286c34da6b47f4717bf889778b154ca41",
+    "outputs/ct_candidates_part1.csv": "c8f728a4369e045a882fce4a64946b33a6692db1f5db312355421b7eadd43c29",
+    "outputs/ct_candidates_part2.csv": "c8f728a4369e045a882fce4a64946b33a6692db1f5db312355421b7eadd43c29",
+    "outputs/ct_candidates_part3.csv": "fe9c110751d7ee959b5ec81411a972198f3046106a67cd788e83fbebda5c8809"
+  }
+}

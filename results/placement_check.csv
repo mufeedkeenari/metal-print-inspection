@@ -1,0 +1,7 @@
+axis,shift_mm,method,reviewed,eligible,found,recall
+x,-0.025,edge_and_overhang,1046,0,0,
+x,0.025,edge_and_overhang,1046,0,0,
+y,-0.025,edge_and_overhang,1046,0,0,
+y,0.025,edge_and_overhang,1046,0,0,
+z,-0.025,edge_and_overhang,1046,0,0,
+z,0.025,edge_and_overhang,1046,0,0,

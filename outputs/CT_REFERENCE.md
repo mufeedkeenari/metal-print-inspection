@@ -1,0 +1,19 @@
+# What the CT reference measures
+
+The source is the four original reconstructed 16-bit TIFF stacks of NIST's Overhang Part X4 build. Each stack contains 440 slices, with 440 rows and 774 columns per slice. The isotropic voxel pitch is 11.95 µm. Each source ZIP is checked against NIST's SHA-256 digest before use. The accompanying paper identifies ring artifacts in the YZ plane, beam-hardening effects, residual contrast and roughness on the overhangs. [Dataset](https://doi.org/10.18434/mds2-2291) · [Acquisition and artifact description](https://doi.org/10.6028/jres.125.031)
+
+## Physical coordinates
+
+The reference uses the physical voxel pitch on all three axes. The x and y translations center the observed opposed sidewalls on their nominal design midplanes. The z translation puts the median flat top at the design height of 5 mm. The retrieval uses only exterior planar strips. It omits the cylindrical bore, sloping roof and bottom electrical-discharge-machining cut. Local air-to-metal 50% crossings on alternate 32-voxel-wide strips fit the datums. The intervening strips check repeatability. Each part's fitted parameters, face spacings and held-strip deviations are in `surface_registration.json`. Reported deviations from the ideal CAD planes include the actual shape error of those surfaces.
+
+A separate registration diagnostic fits six geometrical parameters and an intensity gain and offset to selected layers in NIST's registered CSVs. It evaluates different layers and also checks the fine intensity variation of the interior spine. Nominally identical parts have similar perimeter profiles, so a strong whole-part intensity correlation alone offers little evidence of voxel-scale agreement. The rigid coordinates above are independent of those diagnostic fits. [Registered-data methods](https://doi.org/10.6028/NIST.AMS.100-69)
+
+## Interior indications
+
+On a fourfold coarser grid, a connected solid mask encloses internal voids and preserves through-openings. Three coarse grid steps provide approximate clearance from interfaces. On the native grid, the screen compares lightly smoothed intensity with a local 21-voxel-wide mean and the estimated air intensity. A component must contain at least 65 voxels with at least 45% local void contrast, including eight voxels with at least 60% contrast. It must extend over at least three voxels along each axis, with a maximum-to-minimum span ratio of six. These criteria limit the selected objects to roughly 60 µm equivalent diameter and above. Detectability also depends on shape, contrast and enclosure.
+
+Each surviving component receives a second, independent topology check. Its strongest voxel must remain enclosed at the 40%, 50% and 60% local air-to-matrix isosurfaces inside a larger window. This removes narrow tips continuous with a designed cavity. `ct_rejected_part*.csv` records every component rejected at this stage and the three connectivity outcomes. `ct_candidates_part*.csv` contains the enclosed indications. Slice, row and column indices start at zero. The QC file records the TIFF filename numbering of each stack.
+
+Review the full YZ-plane images as well as the three orthogonal crops. Two enclosed indications in part 3 lie on closely spaced x planes and display dark-bright streaks in YZ. This appearance is consistent with possible reconstruction artifacts. Neither feature has independent pore confirmation. The other three parts yielded zero enclosed indications under the stated rules, leaving no positive denominator for part 4 interior-pore recall.
+
+The synthetic implementation check includes an enclosed five-voxel-radius sphere, an undersized sphere and a pocket communicating with the exterior. The pipeline returns only the enclosed sphere and recovers its injected center. It does not establish the scanner's probability of detection.

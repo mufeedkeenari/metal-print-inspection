@@ -1,0 +1,61 @@
+{
+  "frame_keys_match": true,
+  "raw_frames": 1564,
+  "figure_frame": 1071,
+  "peak_checks": [
+    {
+      "frame": 1,
+      "raw_peak": 1875.0,
+      "table_peak": 1875.0,
+      "shape": [
+        200,
+        201
+      ]
+    },
+    {
+      "frame": 783,
+      "raw_peak": 1872.0,
+      "table_peak": 1872.0,
+      "shape": [
+        200,
+        201
+      ]
+    },
+    {
+      "frame": 1071,
+      "raw_peak": 1654.0,
+      "table_peak": 1654.0,
+      "shape": [
+        200,
+        201
+      ]
+    },
+    {
+      "frame": 1294,
+      "raw_peak": 1669.0,
+      "table_peak": 1669.0,
+      "shape": [
+        200,
+        201
+      ]
+    },
+    {
+      "frame": 1510,
+      "raw_peak": 1889.0,
+      "table_peak": 1889.0,
+      "shape": [
+        200,
+        201
+      ]
+    },
+    {
+      "frame": 1564,
+      "raw_peak": 1874.0,
+      "table_peak": 1874.0,
+      "shape": [
+        200,
+        201
+      ]
+    }
+  ]
+}

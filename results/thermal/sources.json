@@ -1,0 +1,26 @@
+{
+  "title": "Thermal-Porosity Characterization Data of Additively Manufactured Ti–6Al–4V Thin-walled Structure via Laser Engineered Net Shaping",
+  "authors": ["Christian Zamiela", "Wenmeng Tian", "Shenghan Guo", "Linkan Bian"],
+  "repository": "Harvard Dataverse",
+  "version": "1.0",
+  "doi": "10.7910/DVN/BWHYEH",
+  "paper_doi": "10.1016/j.dib.2023.109722",
+  "license": "CC0-1.0",
+  "metadata_url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/BWHYEH",
+  "files": {
+    "workbook": {
+      "name": "thermal-porosity-table.xlsx",
+      "url": "https://dataverse.harvard.edu/api/access/datafile/7172365",
+      "bytes": 122347,
+      "published_md5": "9f385aba819cb2f3d0a985d8b425df24",
+      "sha256": "160c7834471df9c50c7f8e0b6c499ce49f7b2498a7d6e2ddbc17a8a00501817b"
+    },
+    "pyrometer": {
+      "name": "cropped_thinwall_CSV_pyrometer.zip",
+      "url": "https://dataverse.harvard.edu/api/access/datafile/7172366",
+      "bytes": 54580473,
+      "published_md5": "b50903ebb39c29b0b1e4d0d73af57194",
+      "sha256": "cfadd5a0594bb52adc2550829f769079925bc4ce3d5e8795ea09768cf054860a"
+    }
+  }
+}

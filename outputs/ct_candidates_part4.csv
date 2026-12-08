@@ -1,0 +1,1 @@
+part,candidate_id,z_index,row_index,col_index,local_x_mm,local_y_mm,local_z_mm,volume_voxels,diameter_um,peak_void_contrast,core60_voxels,span_z,span_y,span_x,enclosure,enclosure_detail
