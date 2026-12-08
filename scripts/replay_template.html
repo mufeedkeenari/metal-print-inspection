@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspection replay · Overhang Part 4</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172e32;background:#ebefeb;font-size:16px;--ink:#18383b;--line:#c8d2cc;--accent:#12606a;--select:#197380;--eligible:#c4d4d1;--marker:#f7a749}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1120px;margin:auto;padding:0 28px}header{background:#173e41;color:white;padding:32px 0 28px}header p{color:#cee0da;max-width:775px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,4vw,3.35rem);line-height:1.05;font-weight:650;letter-spacing:-.055em}h2{font-size:1.25rem;letter-spacing:-.025em}header p{font-size:1rem;line-height:1.5;margin-top:12px}main{padding-block:20px 34px!important}.controls,.panel{background:#fcfcf8;border:1px solid var(--line);border-radius:12px}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px 25px;padding:16px 20px}.control{display:grid;gap:5px}label,.field-label{font-size:.82rem;font-weight:650}.control select,button.action{font:inherit;border:1px solid #718783;border-radius:6px;min-height:38px;background:white;color:var(--ink);padding:5px 10px}.control select{cursor:pointer}button{cursor:pointer}button.action{background:var(--ink);color:white;font-weight:600}button.action:disabled{background:#d7ddda;color:#4b5654;cursor:default}.budget-readout{font-size:.9rem;margin-block:auto;color:#334d4d}.push{margin-left:auto}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:16px;margin-top:16px}.panel{padding:18px 20px}.slice-head,.legend,.section-head{display:flex;align-items:center;gap:12px;justify-content:space-between}.slice-head output,.mono,.budget-readout b,td{font-variant-numeric:tabular-nums}.slice-head output{font-weight:600}input[type=range]{width:100%;accent-color:var(--accent);margin:9px 0}.axis{font-size:.77rem;color:#475e5c}.plot-wrap{margin-top:5px}.axis-x{display:flex;justify-content:space-between;margin:4px 0 0}.grid{width:100%;border:1px solid #a9b6b1;background:#ebefea;display:grid;grid-template-columns:repeat(36,minmax(0,1fr));aspect-ratio:36/20;overflow:hidden}.row{display:contents}.cell,.empty{position:relative;min-width:0;min-height:0;border:0;padding:0;border-radius:0;box-shadow:inset 0 0 0 .45px #f4f5ee}.cell{background:var(--eligible);appearance:none}.cell.review{background:var(--select)}.cell.current:after,.cell:focus-visible:after{content:"";position:absolute;inset:0;border:2px solid #122d32;pointer-events:none;z-index:2}.cell.current.review:after{border-color:#fff9d5}.cell:focus-visible{outline:none}.cell:focus-visible:after{border-style:dashed}.dot{position:absolute;width:clamp(3px,.48vw,7px);aspect-ratio:1;border:1px solid #5e3305;border-radius:50%;background:var(--marker);transform:translate(-50%,-50%);pointer-events:none;z-index:1}.legend{flex-wrap:wrap;justify-content:flex-start;gap:6px 14px;font-size:.77rem;color:#43524f;margin-top:12px}.legend span{display:inline-flex;gap:6px;align-items:center}.swatch{background:var(--eligible);width:12px;height:12px;display:inline-block;border:1px solid #8ba19c}.swatch.selected{background:var(--select)}.swatch.ct{background:var(--marker);border:1px solid #5e3305;border-radius:50%;width:9px;height:9px}.legend [hidden]{display:none}.note,.readout{font-size:.86rem;line-height:1.5;color:#475b59}.note{margin-top:10px}dl{margin:12px 0 0}dl div{display:flex;align-items:baseline;gap:8px;justify-content:space-between;padding:6px 0;border-top:1px solid #e4e8e2;font-size:.84rem}dd{margin:0;font-variant-numeric:tabular-nums;font-weight:630;text-align:right}#region-title{font-weight:650;color:var(--ink);font-size:1.04rem;margin-top:10px}.status{display:block;margin:3px 0 7px;color:var(--accent);font-size:.86rem;font-weight:620}.table-panel{margin-top:16px}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:.92rem;margin-top:10px}th,td{padding:8px 8px;border-bottom:1px solid #e1e6df}th{color:#41585a;font-size:.78rem;font-weight:630}tbody th{font-size:.9rem;font-weight:550;color:var(--ink)}td{text-align:right}th.num{text-align:right}tr.active{background:#e8f0ea}.source{margin-top:12px;color:#4c615e;font-size:.78rem}.source a{color:#165a61}.controls :focus-visible,input:focus-visible,.source a:focus-visible{outline:3px solid #d18732;outline-offset:3px}@media(max-width:800px){.layout{grid-template-columns:1fr}.wrap{padding-inline:16px}.controls,.panel{padding:15px}.push{margin-left:0}.budget-readout{order:4;flex-basis:100%}}@media(max-width:450px){.wrap{padding-inline:10px}.controls{gap:10px}.section-head{align-items:start;flex-direction:column}.slice-head output{font-size:.88rem}.panel{padding:12px}}@media(prefers-contrast:more){.cell{box-shadow:inset 0 0 0 1px white}.cell.review{background:#00505a}}
+.control,select{min-width:0;max-width:100%}.nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 15px;font-size:.9rem}.nav a{color:#e1f1eb;text-underline-offset:3px}.layers-panel{margin-top:16px}.layer-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:12px}.layer-map{display:block;width:100%;height:auto;background:#ebefea;border:1px solid #bac8c2}.layer-controls{display:grid;gap:8px}.layer-controls .action{justify-self:start}.layer-key{height:10px;background:linear-gradient(to right,rgb(196,225,214),rgb(20,80,90));border:1px solid #a7b9b2}.layer-scale{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:#475e5c}.intro-nav{margin:10px 0;font-size:.86rem}.intro-nav a{color:#165a61}#layer-progress{font-variant-numeric:tabular-nums}.layer-controls output{font-weight:650}@media(max-width:640px){.layer-layout{grid-template-columns:1fr}.control{width:100%}.control select{width:100%;white-space:normal}.layout{grid-template-columns:minmax(0,1fr)}.panel{min-width:0}.push{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav class="nav" aria-label="Study pages"><a href="index.html">Surface inspection</a><a href="thermal.html">Thermal inspection</a><a href="#print-layers" id="layer-link">250-layer print replay</a></nav><h1>Interior inspection replay</h1><p id="intro">Review a frozen inspection plan for NIST’s fourth Inconel 625 overhang part. Choose a review budget, inspect the selected regions, then reveal the post-build CT candidates.</p></div></header>
+<main class="wrap">
+<section class="controls" aria-label="Inspection settings">
+  <div class="control"><label for="method">Ranking method</label><select id="method"></select></div>
+  <div class="control"><label for="budget">Whole-part budget</label><select id="budget"></select></div>
+  <p id="budget-note" class="budget-readout"></p>
+  <button id="reveal" class="action push" aria-pressed="false">Reveal CT candidates</button>
+</section>
+<div class="layout">
+<section class="panel" aria-labelledby="slice-title">
+  <div class="slice-head"><h2 id="slice-title">Inspection depth</h2><output id="height" for="slice"></output></div>
+  <label class="field-label" for="slice">Slice height</label><input id="slice" type="range" min="0" max="19" value="10">
+  <div class="plot-wrap"><div class="axis">Y · 5 mm</div><div id="grid" class="grid" role="group" aria-label="Part-local XY inspection regions. Use the arrow keys to move between regions."></div><div class="axis axis-x"><span>0 mm</span><span>X · 9 mm</span></div></div>
+  <div class="legend"><span id="review-legend"><i class="swatch selected"></i>Selected for review</span><span><i class="swatch"></i>Eligible region</span><span id="ct-legend" hidden><i class="swatch ct"></i>CT candidate center</span></div>
+  <p class="note" id="slice-note"></p>
+</section>
+<section class="panel" aria-labelledby="detail-title">
+  <h2 id="detail-title">Region measurements</h2><div id="detail" aria-live="polite"></div>
+</section>
+</div>
+<section class="panel table-panel" aria-labelledby="comparison-title">
+  <div class="section-head"><h2 id="comparison-title">Whole-part comparison</h2><span class="readout" id="comparison-budget"></span></div>
+  <div class="table-scroll"><table><thead><tr><th scope="col">Ranking method</th><th class="num" scope="col">Candidates found</th><th class="num" scope="col">Recall</th></tr></thead><tbody id="table"></tbody></table></div>
+  <p id="reference-note" class="note" aria-live="polite"></p>
+</section>
+<section id="print-layers" class="panel layers-panel" hidden aria-labelledby="layers-title">
+  <h2 id="layers-title">250-layer print replay</h2>
+  <p class="note">Each frame shows one 0.02 mm print layer. Color gives the mean optical melt-pool area in each 0.25 mm square. The inspection map above groups these layers into 20 review depths.</p>
+  <div class="layer-layout">
+    <div><div class="axis">Y · 5 mm</div><canvas id="layer-map" class="layer-map" width="720" height="400" role="img" aria-label="Map of optical melt-pool area across the current print layer"></canvas><div class="axis axis-x"><span>0 mm</span><span>X · 9 mm</span></div></div>
+    <div class="layer-controls">
+      <label for="print-layer">Print layer</label><output for="print-layer" id="layer-progress"></output>
+      <input type="range" id="print-layer" min="1" max="250" step="1" value="1">
+      <button class="action" id="play-layers" type="button" aria-pressed="false">Play print layers</button>
+      <p id="layer-area" class="readout"></p><div class="layer-key" aria-hidden="true"></div><div class="layer-scale"><span>0 mm²</span><span id="layer-max"></span></div>
+      <p class="readout">Gray squares have no recorded melt-pool area. The camera-intensity threshold is 100 digital levels.</p>
+    </div>
+  </div>
+</section>
+<p class="source">Data from the NIST AMMT Overhang Part X4 build. <a href="https://doi.org/10.6028/NIST.AMS.100-69">Registration report</a></p>
+</main>
+<script type="application/json" id="dataset">{{DATA}}</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("dataset").textContent);
+const element = id => document.getElementById(id);
+const number = n => n.toLocaleString("en-US");
+const eligible = new Map(), candidates = new Map();
+const key = (x,y,z) => x+","+y+","+z;
+data.cells.forEach((r,i)=>eligible.set(key(r[0],r[1],r[2]),i));
+for(const [i,x,y] of data.candidates||[]){if(!candidates.has(i))candidates.set(i,[]);candidates.get(i).push([x,y]);}
+const method = element("method"), budget = element("budget"), slice = element("slice"), reveal = element("reveal");
+const hasPlan=data.available.some(Boolean);
+data.methods.forEach((m,i)=>{const option=new Option(m+(data.available[i]?"":" · unavailable"),String(i));option.disabled=!data.available[i];method.add(option);});
+data.budgets.forEach(p=>budget.add(new Option(p+"%",String(p))));
+if(hasPlan){method.value=String(data.available.lastIndexOf(true));}else{
+  method.add(new Option("Print-time signals only","-1"));method.value="-1";method.disabled=true;budget.disabled=true;
+  element("intro").textContent="Explore print-time measurements from NIST’s fourth Inconel 625 overhang part. A frozen inspection ranking is unavailable for this pilot.";
+  element("review-legend").hidden=true;
+}
+budget.value="10";
+const highestSlice = Math.max(...data.cells.map(r=>r[2]));
+const lowestSlice = Math.min(...data.cells.map(r=>r[2]));
+slice.min=lowestSlice;slice.max=highestSlice;slice.value=Math.floor((lowestSlice+highestSlice)/2);
+let revealed=false,selected=null;
+const cap = ()=>Math.floor(data.cells.length*Number(budget.value)/100);
+const rank = r=>hasPlan?r[3+Number(method.value)]:null;
+const isReviewed = r=>hasPlan && rank(r)<=cap();
+const mm = ix=>(ix*0.25).toFixed(2);
+const hasReference=data.candidates!==null;
+if(!hasReference){reveal.disabled=true;reveal.textContent="CT reference unavailable";}
+function detail(){
+  const box=element("detail");box.replaceChildren();
+  if(selected===null){box.textContent="No eligible regions in this slice.";return;}
+  const r=data.cells[selected];
+  const title=document.createElement("p");title.id="region-title";title.textContent="X "+mm(r[0])+"–"+mm(r[0]+1)+" · Y "+mm(r[1])+"–"+mm(r[1]+1)+" mm";
+  const status=document.createElement("span");status.className="status";
+  status.textContent=hasPlan?(isReviewed(r)?"Selected for review":"Outside this review budget")+" · rank "+number(rank(r)):"Ranking unavailable";
+  const list=document.createElement("dl");
+  function add(label,value){
+    const line=document.createElement("div"), dt=document.createElement("dt"),dd=document.createElement("dd");
+    dt.textContent=label;dd.textContent=value;line.append(dt,dd);list.append(line);
+  }
+  data.signals.forEach(([label,unit,precision],i)=>{
+    const v=r[7+i];add(label,v===null?"Unavailable":v.toFixed(precision)+(unit?" "+unit:""));
+  });
+  add("CT candidates in region",revealed?String((candidates.get(selected)||[]).length):hasReference?"Hidden":"Unavailable");
+  box.append(title,status,list);
+}
+function choose(i,focus){
+  if(selected!==null){const old=element("cell-"+selected);if(old){old.classList.remove("current");old.tabIndex=-1;old.setAttribute("aria-pressed","false");}}
+  selected=i;
+  const current=element("cell-"+i);
+  if(current){current.classList.add("current");current.tabIndex=0;current.setAttribute("aria-pressed","true");if(focus)current.focus();}
+  detail();
+}
+function drawGrid(){
+  const z=Number(slice.value),grid=element("grid"),frag=document.createDocumentFragment();
+  const sameLevel=data.cells.map((r,i)=>[r,i]).filter(([r])=>r[2]===z);
+  let active=selected,prior=selected===null?null:data.cells[selected];
+  if(!prior || prior[2]!==z){
+    const cx=prior?prior[0]:18,cy=prior?prior[1]:10;
+    active=sameLevel.length?sameLevel.reduce((a,b)=>Math.hypot(b[0][0]-cx,b[0][1]-cy)<Math.hypot(a[0][0]-cx,a[0][1]-cy)?b:a)[1]:null;
+  }
+  const k=cap();let numSelected=0;
+  for(let y=19;y>=0;y--){
+    const row=document.createElement("div");row.className="row";
+    for(let x=0;x<36;x++){
+      const i=eligible.get(key(x,y,z)),occupied=i!==undefined;
+      const cell=document.createElement(occupied?"button":"span");
+      if(!occupied){cell.className="empty";cell.setAttribute("aria-hidden","true");}
+      else{
+        const chosen=isReviewed(data.cells[i]);numSelected+=Number(chosen);
+        cell.id="cell-"+i;cell.className="cell"+(chosen?" review":"");cell.tabIndex=-1;cell.type="button";
+        const label="X "+mm(x)+", Y "+mm(y)+" mm, "+(hasPlan?(chosen?"selected for review":"outside budget"):"eligible region");
+        const markers=candidates.get(i)||[];
+        cell.setAttribute("aria-label",label+(revealed?", "+markers.length+" CT candidates":""));
+        cell.setAttribute("aria-pressed","false");
+        cell.addEventListener("click",()=>choose(i,true));
+        cell.addEventListener("keydown",e=>{
+          const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1]};
+          if(!dirs[e.key])return;e.preventDefault();const [dx,dy]=dirs[e.key];
+          let nx=x+dx,ny=y+dy;
+          while(nx>=0 && nx<36 && ny>=0 && ny<20){
+            const next=eligible.get(key(nx,ny,z));if(next!==undefined){choose(next,true);break;}
+            nx+=dx;ny+=dy;
+          }
+        });
+        if(revealed)for(const [mx,my] of markers){
+          const dot=document.createElement("i");dot.className="dot";dot.setAttribute("aria-hidden","true");
+          dot.style.left=(mx*100)+"%";dot.style.top=((1-my)*100)+"%";cell.append(dot);
+        }
+      }
+      row.append(cell);
+    }
+    frag.append(row);
+  }
+  grid.replaceChildren(frag);selected=null;if(active!==null)choose(active,false);else detail();
+  element("height").textContent=mm(z)+"–"+mm(z+1)+" mm";
+  slice.setAttribute("aria-valuetext",element("height").textContent);
+  element("slice-note").textContent=(hasPlan?number(numSelected)+" of "+number(sameLevel.length)+" eligible regions in this slice are selected.":number(sameLevel.length)+" eligible regions in this slice.")+" Click a region or use arrow keys in the map.";
+}
+function update(){
+  const n=data.cells.length,k=cap(),p=budget.value;
+  element("budget-note").textContent=(hasPlan?number(k)+" of ":"")+number(n)+" eligible regions";
+  element("comparison-budget").textContent=hasPlan?p+"% budget · "+number(k)+" regions per method":"No frozen ranking supplied";
+  element("ct-legend").hidden=!revealed;
+  if(hasReference){reveal.textContent=revealed?"Hide CT candidates":"Reveal CT candidates";reveal.setAttribute("aria-pressed",String(revealed));}
+  const table=element("table");table.replaceChildren();
+  data.methods.forEach((name,i)=>{
+    const tr=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.textContent=name;
+    if(i===Number(method.value))tr.className="active";tr.append(th);
+    const found=document.createElement("td"),recall=document.createElement("td");
+    found.textContent=recall.textContent=data.available[i]?(hasReference?"Hidden":"CT unavailable"):"No ranking";
+    if(revealed && data.available[i]){const hits=data.scores[p][i],total=data.coverage.eligible_candidates;found.textContent=number(hits)+" / "+number(total);recall.textContent=total?(100*hits/total).toFixed(1)+"%":"Unavailable · no candidates";}
+    tr.append(found,recall);table.append(tr);
+  });
+  const note=element("reference-note");
+  if(revealed){
+    const total=data.coverage.eligible_candidates;
+    note.textContent=number(total)+" CT candidate centers fall inside eligible regions. "+number(data.coverage.excluded_candidates)+" outside those regions are excluded from recall. "+(!total?"With no eligible reference candidates, recall is undefined.":"Each region measures 0.25 mm on each side.");
+  }else{note.textContent="Each eligible region measures 0.25 mm on each side. "+(hasReference?"Reveal CT candidates to inspect the reference.":"CT outcomes are unavailable in this replay.");}
+  drawGrid();
+}
+method.addEventListener("change",update);budget.addEventListener("change",update);slice.addEventListener("input",drawGrid);
+reveal.addEventListener("click",()=>{revealed=!revealed;update();});update();
+function startLayerExplorer(frames){
+  if(!frames){element("layer-link").hidden=true;return;}
+  element("print-layers").hidden=false;
+  const slider=element("print-layer"),play=element("play-layers"),canvas=element("layer-map");
+  const ctx=canvas.getContext("2d"),bytes=Uint8Array.from(atob(frames.bytes_base64),c=>c.charCodeAt(0));
+  const colors=["#e6ebe7"];for(let c=1;c<=255;c++){const value=(c-1)/254;colors.push("rgb("+Math.round(196-176*value)+","+Math.round(225-145*value)+","+Math.round(214-124*value)+")");}
+  let timer=null;slider.max=frames.layers;element("layer-max").textContent=frames.max_mm2.toFixed(3)+" mm²";
+  function render(){
+    const n=Number(slider.value),offset=(n-1)*frames.rows*frames.cols,dx=canvas.width/frames.cols,dy=canvas.height/frames.rows;
+    for(let y=0;y<frames.rows;y++)for(let x=0;x<frames.cols;x++){
+      ctx.fillStyle=colors[bytes[offset+y*frames.cols+x]];ctx.fillRect(x*dx,(frames.rows-y-1)*dy,dx,dy);
+    }
+    const info="Layer "+n+" of "+frames.layers+" · "+(n*frames.layer_mm).toFixed(2)+" mm build height";
+    element("layer-progress").textContent=info;slider.setAttribute("aria-valuetext",info);
+    const mean=frames.layer_mean_mm2[n-1].toFixed(4);element("layer-area").textContent="Mean over measured triggers: "+mean+" mm².";
+    canvas.setAttribute("aria-label",info+". Mean optical melt-pool area "+mean+" square millimeters.");
+  }
+  function stop(){if(timer!==null)clearInterval(timer);timer=null;play.textContent="Play print layers";play.setAttribute("aria-pressed","false");}
+  play.addEventListener("click",()=>{
+    if(timer!==null){stop();return;}
+    if(Number(slider.value)>=frames.layers){slider.value=1;render();}
+    play.textContent="Pause print layers";play.setAttribute("aria-pressed","true");
+    timer=setInterval(()=>{slider.value=Number(slider.value)+1;render();if(Number(slider.value)>=frames.layers)stop();},130);
+  });
+  slider.addEventListener("input",()=>{stop();render();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+  render();
+}
+startLayerExplorer(data.layers);
+</script>
+</body>
+</html>
