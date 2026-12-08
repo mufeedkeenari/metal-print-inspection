@@ -12,7 +12,9 @@ Use the nominal 45-degree wedge and the upper roof of the cylindrical bore. Samp
 
 ## CT measurement
 
-For each normal, sample the original CT on both sides of the CAD at 0.01 mm intervals out to 0.60 mm. Smooth slightly along the normal to mitigate voxel noise. Use median interior and exterior intensities 0.40–0.55 mm from nominal to estimate the local material/air contrast. Require a contrast of at least 3,000 grayscale units and a persistent transition toward air. Use interpolated 50% crossings for the primary endpoint, and repeat at 40% and 60%. A positive distance means the printed material extends past the nominal surface towards the air. Require at least 20 valid rays per patch. Report the median signed offset from those rays. Registration absorbs global translation and scale, so the measurement describes local surface shape.
+Register the original CT using the 11.95 µm physical voxel pitch, opposed external flat faces for x/y translation, and the upper flat face for z translation. Exclude the bore roof and wedge from calibration and report checks on separate flat-face locations. The bottom was affected by part removal. This coordinate convention absorbs global translation and preserves physical scale.
+
+For each normal, sample the original CT on both sides of the CAD at 0.01 mm intervals out to 0.60 mm. Smooth slightly along the normal to mitigate voxel noise. Use median interior and exterior intensities 0.40–0.55 mm from nominal to estimate the local material/air contrast. Require a contrast of at least 3,000 grayscale units and a persistent transition toward air. Use interpolated 50% crossings for the primary endpoint, and repeat at 40% and 60%. A positive distance means the printed material extends past the nominal surface towards the air. Require at least 20 valid rays per patch. Report the median signed offset from those rays.
 
 ## Blind comparison
 
