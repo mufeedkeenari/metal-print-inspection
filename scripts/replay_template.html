@@ -33,6 +33,7 @@
 </div>
 <section class="panel table-panel" aria-labelledby="comparison-title">
   <div class="section-head"><h2 id="comparison-title">Whole-part comparison</h2><span class="readout" id="comparison-budget"></span></div>
+  <p id="model-note" class="note" hidden></p>
   <div class="table-scroll"><table><thead><tr><th scope="col">Ranking method</th><th class="num" scope="col">Candidates found</th><th class="num" scope="col">Recall</th></tr></thead><tbody id="table"></tbody></table></div>
   <p id="reference-note" class="note" aria-live="polite"></p>
 </section>
@@ -57,6 +58,7 @@
 "use strict";
 const data = JSON.parse(document.getElementById("dataset").textContent);
 const element = id => document.getElementById(id);
+if(data.model_note){element("model-note").textContent=data.model_note;element("model-note").hidden=false;}
 const number = n => n.toLocaleString("en-US");
 const eligible = new Map(), candidates = new Map();
 const key = (x,y,z) => x+","+y+","+z;
@@ -115,7 +117,7 @@ function drawGrid(){
     const cx=prior?prior[0]:18,cy=prior?prior[1]:10;
     active=sameLevel.length?sameLevel.reduce((a,b)=>Math.hypot(b[0][0]-cx,b[0][1]-cy)<Math.hypot(a[0][0]-cx,a[0][1]-cy)?b:a)[1]:null;
   }
-  const k=cap();let numSelected=0;
+  let numSelected=0;
   for(let y=19;y>=0;y--){
     const row=document.createElement("div");row.className="row";
     for(let x=0;x<36;x++){
@@ -191,7 +193,7 @@ function startLayerExplorer(frames){
     }
     const info="Layer "+n+" of "+frames.layers+" · "+(n*frames.layer_mm).toFixed(2)+" mm build height";
     element("layer-progress").textContent=info;slider.setAttribute("aria-valuetext",info);
-    const mean=frames.layer_mean_mm2[n-1].toFixed(4);element("layer-area").textContent="Mean over measured triggers: "+mean+" mm².";
+    const mean=frames.layer_mean_mm2[n-1].toFixed(4);element("layer-area").textContent="Mean area over measured triggers is "+mean+" mm².";
     canvas.setAttribute("aria-label",info+". Mean optical melt-pool area "+mean+" square millimeters.");
   }
   function stop(){if(timer!==null)clearInterval(timer);timer=null;play.textContent="Play print layers";play.setAttribute("aria-pressed","false");}

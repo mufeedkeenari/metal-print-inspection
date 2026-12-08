@@ -75,6 +75,16 @@ def make_payload(root):
         "available": [k in available for k in METHODS], "budgets": list(BUDGETS),
         "cells": cells, "candidates": None, "coverage": None, "scores": {},
     }
+    freeze_file = results / "freeze.json"
+    if freeze_file.is_file():
+        freeze = json.loads(freeze_file.read_text(encoding="utf-8"))
+        if rank_file.is_file() and freeze["ranking_sha256"] != digest(rank_file):
+            raise ValueError("Frozen manifest and replay ranking differ")
+        if freeze.get("supervised_status") == "no eligible training candidates":
+            payload["model_note"] = (
+                "The three development parts contained no eligible CT candidates after review. "
+                "Only the fixed edge and overhang rule supplies a ranking."
+            )
     frames = results / "process/part4_layers.json"
     if frames.exists():
         layers = json.loads(frames.read_text(encoding="utf-8"))
