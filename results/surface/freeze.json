@@ -1,0 +1,14 @@
+{
+  "development_patches": 893,
+  "held_patches": 410,
+  "excess_threshold_mm": 0.18645896820351487,
+  "ranking_sha256": "904f5ccf6b61870c56350ddce4272e86dd92e396be9f3050a80c529276afa09d",
+  "protocol_sha256": "28ab5aff4db7b77a1cca44e955f7e2e0324318d864f4c7e67ae6ea88b5d4c76b",
+  "development_parts": [
+    1,
+    2,
+    3
+  ],
+  "held_part": 4,
+  "engine_sha256": "b8ea05e1ffe60822f50ac180294ab3dc906e7f4a6fa87b26170ede24429b8b21"
+}
